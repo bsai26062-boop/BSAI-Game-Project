@@ -47,6 +47,16 @@ int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
     }
     return count;
 }
+bool check(int row,int col,bool mine[max][max],bool box_revealed[max][max]) {
+    for (int r=0;r<row;r++) {
+        for (int c=0;c<col;c++) {
+            if (!mine[r][c] && !box_revealed[r][c]) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
 using namespace std;
 int main() {
     srand(time(0));
