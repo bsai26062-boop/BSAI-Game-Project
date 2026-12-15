@@ -22,6 +22,28 @@ void plot_mines(int row,int col,bool mine[max][max],int num_mines) {
         }
     }
 }
+int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
+    /*
+     r is the row of selected cell
+     c is the columns of selected cell
+     row is the total number of rows in the board
+     col is the total number of columns in the board
+     */
+    int count=0;
+    for (int i=r-1; i<=r+1; i++) {
+        for (int j=c-1; j<=c+1; j++) {
+            if (i==r && j==c) {
+                continue;// this cell is already selected by the user
+            }
+            if (i>=0 && j>=0 && i<row && j<col) {
+                if (mine[i][j]==true) {
+                    count++;
+                }
+            }
+        }
+    }
+    return count;
+}
 using namespace std;
 int main() {
     srand(time(0));
