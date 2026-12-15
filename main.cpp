@@ -22,6 +22,9 @@ void plot_mines(int row,int col,bool mine[max][max],int num_mines) {
         }
     }
 }
+bool isvalidcell(int r, int c, int row, int col) {
+    return (r>=0 && r<row && c>=0 && c<col);
+}
 int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
     /*
      r is the row of selected cell
@@ -35,7 +38,7 @@ int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
             if (i==r && j==c) {
                 continue;// this cell is already selected by the user
             }
-            if (i>=0 && j>=0 && i<row && j<col) {
+            if (isvalidcell(i,j,row,col)) {
                 if (mine[i][j]==true) {
                     count++;
                 }
