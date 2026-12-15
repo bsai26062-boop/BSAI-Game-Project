@@ -1,8 +1,10 @@
 #include <algorithm>
+#include <iomanip>
 #include <iostream>
-#include<cstdlib>
-#include<ctime>
+#include <cstdlib>
+#include <ctime>
 #include<string>
+//using namespace std;
 const int max=20;
 void makeboard(int row, int col,bool mine[max][max],bool box_revealed[max][max]){
     for(int i=0;i<row;i++) {
@@ -56,6 +58,30 @@ bool check(int row,int col,bool mine[max][max],bool box_revealed[max][max]) {
         }
     }
     return true;
+}
+void printboard(int row,int col,bool mine[max][max],bool box_revealed[max][max],int lives,bool gameover) {
+    std::cout<<"LIVES REMAINING: "<<lives<<"\n\n\n\n";
+    std::cout<<std::setw(4)<<"";
+    for (int c=0;c<col;c++) {
+        std::cout<<std::setw(3)<<c;
+    }
+    std::cout<<"\n";
+    for (int r=0;r<row;r++) {
+        std::cout<<std::setw(3)<<r<<"|";
+        for (int c=0;c<col;c++) {
+            if (gameover && mine[r][c]) {
+                std::cout<<std::setw(3)<<"*";
+            }
+            else if (!box_revealed[r][c]) {
+                std::cout<<std::setw(3)<<"#";
+            }
+            else {
+                int adj=countsurroundingmines(r,c,col,row,mine);
+                std::cout<<std::setw(3)<<adj;
+            }
+        }
+        std::cout<<"\n";
+    }
 }
 using namespace std;
 int main() {
