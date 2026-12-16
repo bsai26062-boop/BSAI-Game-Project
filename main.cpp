@@ -87,6 +87,17 @@ bool check(int row,int col,bool** mine,bool** box_revealed) {
     }
     return true;
 }
+int numflag(int row,int col ,bool** flag) {
+    int count=0;// it counts how many cells are flagged
+    for (int r=0;r<row;r++) {
+        for (int c=0;c<col;c++) {
+            if (flag[r][c]) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
 void printboard(int row,int col,bool** mine,bool** box_revealed,int mines_left,int moves,bool gameover,bool** flag,int num_mines) {
     cout<<"Mines left are: "<<mines_left<<endl;
     cout<<"Moves: "<<moves<<endl;
