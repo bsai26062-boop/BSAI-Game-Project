@@ -99,6 +99,7 @@ int numflag(int row,int col ,bool** flag) {
     return count;
 }
 void printboard(int row,int col,bool** mine,bool** box_revealed,int mines_left,int moves,bool gameover,bool** flag,int num_mines) {
+    mines_left=num_mines-numflag(row,col,flag);
     cout<<"Mines left are: "<<mines_left<<endl;
     cout<<"Moves: "<<moves<<endl;
     cout<<setw(4)<<"";
@@ -114,6 +115,9 @@ void printboard(int row,int col,bool** mine,bool** box_revealed,int mines_left,i
             }
             else if (!box_revealed[r][c]) {
                 cout<<setw(3)<<"#";
+            }
+            else if (flag[r][c]) {
+                cout<<setw(3)<<"F";
             }
             else {
                 int ad=countsurroundingmines(r,c,col,row,mine);
