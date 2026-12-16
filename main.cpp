@@ -1,20 +1,48 @@
-#include <algorithm>
 #include <iomanip>
 #include <iostream>
 #include <cstdlib>
 #include <ctime>
 #include<string>
-//using namespace std;
-const int max=20;
-void makeboard(int row, int col,bool mine[max][max],bool box_revealed[max][max]){
+using namespace std;
+void makeboard(int row, int col,bool **& mine,bool**& box_revealed,bool**& flag){
+    mine=new bool*[row];
+    box_revealed=new bool*[row];
+    flag=new bool*[row];
     for(int i=0;i<row;i++) {
+        mine[i]=new bool[col];
+        box_revealed[i]=new bool[col];
+        flag[i]=new bool[col];
         for(int j=0;j<col;j++) {
             mine[i][j]=0;
             box_revealed[i][j]=0;
+            flag[i][j]=0;
         }
     }
 }
-void plot_mines(int row,int col,bool mine[max][max],int num_mines) {
+void delete_board(int row,bool** mine,bool** box_revealed,bool**& flag) {
+    if (mine!=nullptr) {
+        for (int i=0;i<row;i++) {
+            delete[] mine[i];
+        }
+        delete[] mine;
+        mine=nullptr;
+    }
+    if (box_revealed!=nullptr) {
+        for (int i=0;i<row;i++) {
+            delete[] box_revealed[i];
+        }
+        delete[] box_revealed;
+        box_revealed=nullptr;
+    }
+    if (flag!=nullptr) {
+        for (int i=0;i<row;i++) {
+            delete[] flag[i];
+        }
+        delete[] flag;
+        flag=nullptr;
+    }
+}
+void plot_mines(int row,int col,bool** mine,int num_mines) {
     int plot=0;
     while(plot<num_mines) {
         int R=rand()%row,C=rand()%col;
@@ -27,7 +55,7 @@ void plot_mines(int row,int col,bool mine[max][max],int num_mines) {
 bool isvalidcell(int r, int c, int row, int col) {
     return (r>=0 && r<row && c>=0 && c<col);
 }
-int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
+int countsurroundingmines(int r, int c, int col,int row,bool** mine) {
     /*
      r is the row of selected cell
      c is the columns of selected cell
@@ -38,7 +66,7 @@ int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
     for (int i=r-1; i<=r+1; i++) {
         for (int j=c-1; j<=c+1; j++) {
             if (i==r && j==c) {
-                continue;// this cell is already selected by the user
+                continue;
             }
             if (isvalidcell(i,j,row,col)) {
                 if (mine[i][j]==true) {
@@ -49,7 +77,7 @@ int countsurroundingmines(int r, int c, int col,int row,bool mine[max][max]) {
     }
     return count;
 }
-bool check(int row,int col,bool mine[max][max],bool box_revealed[max][max]) {
+bool check(int row,int col,bool** mine,bool** box_revealed) {
     for (int r=0;r<row;r++) {
         for (int c=0;c<col;c++) {
             if (!mine[r][c] && !box_revealed[r][c]) {
@@ -59,32 +87,34 @@ bool check(int row,int col,bool mine[max][max],bool box_revealed[max][max]) {
     }
     return true;
 }
-void printboard(int row,int col,bool mine[max][max],bool box_revealed[max][max],int lives,bool gameover) {
-    std::cout<<"LIVES REMAINING: "<<lives<<"\n\n\n\n";
-    std::cout<<std::setw(4)<<"";
+void printboard(int row,int col,bool** mine,bool** box_revealed,int mines_left,int moves,bool gameover,bool** flag,int num_mines) {
+    cout<<"Mines left are: "<<mines_left<<endl;
+    cout<<"Moves: "<<moves<<endl;
+    cout<<setw(4)<<"";
     for (int c=0;c<col;c++) {
-        std::cout<<std::setw(3)<<c;
+        cout<<setw(3)<<c;
     }
-    std::cout<<"\n";
+    cout<<endl;
     for (int r=0;r<row;r++) {
-        std::cout<<std::setw(3)<<r<<"|";
+        cout<<setw(3)<<r<<"|";
         for (int c=0;c<col;c++) {
-            if (gameover && mine[r][c]) {
-                std::cout<<std::setw(3)<<"*";
+            if (gameover&&mine[r][c]) {
+                cout<<setw(3)<<"*";
             }
             else if (!box_revealed[r][c]) {
-                std::cout<<std::setw(3)<<"#";
+                cout<<setw(3)<<"#";
             }
             else {
-                int adj=countsurroundingmines(r,c,col,row,mine);
-                std::cout<<std::setw(3)<<adj;
+                int ad=countsurroundingmines(r,c,col,row,mine);
+                cout<<setw(3)<<ad;
             }
         }
-        std::cout<<"\n";
+        cout<<endl;
     }
 }
-using namespace std;
 int main() {
     srand(time(0));
+    int row,col,num_mines;
+    cout<<"Rows(2-30), cols(2-30), mines: ";
     return 0;
 }
