@@ -88,7 +88,7 @@ bool check(int row,int col,bool** mine,bool** box_revealed) {
     return true;
 }
 int numflag(int row,int col ,bool** flag) {
-    int count=0;// it counts how many cells are flagged
+    int count=0; // it counts how many cells are flagged
     for (int r=0;r<row;r++) {
         for (int c=0;c<col;c++) {
             if (flag[r][c]) {
@@ -137,6 +137,82 @@ void gridfun(int& row,int& col,int& num_mines) {
             row=col=num_mines=0;
         }
     }while (row<2||col<2||num_mines<1||num_mines>899||row>30||col>30);
+}
+void input_validation(int row, int col,bool** mine,bool** box_revealed,bool** flag,int &lives,int &moves,bool& gameover,bool& quit_game) {
+    cout<<"Enter you choice for move(r row col/f row col/q): "<<endl;
+    string cmd;
+    cin>>cmd;
+    if (cin.fail()) {
+        cin.clear();
+        cin.ignore();
+        cout<<"Invlaid input"<<endl;
+        return;
+    }
+    if (cmd=="q"||cmd=="Q") {
+        cout<<"Quitting game."<<endl;
+        quit_game=true;
+    }
+    else if (cmd=="f"||cmd=="F") {
+        int r,c;
+        cin>>r>>c;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore();
+            cout<<"Invlaid input"<<endl;
+            return;
+        }
+        if (!isvalidcell(r,c,row,col)) {
+            cout<<"The selected cell is out of bounds"<<endl;
+            return;
+        }
+        if (box_revealed[r][c]) {
+            cout<<"Already flagged cell can not be revealed"<<endl;
+            return;
+        }
+        flag[r][c]=!flag[r][c];
+        moves++;
+    }
+    else if (cmd=="r"||cmd=="R") {
+        int r,c;
+        cin>>r>>c;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore();
+            cout<<"Invlaid input"<<endl;
+            return;
+        }
+        if (!isvalidcell(r,c,row,col)) {
+            cout<<"The selected cell is out of bounds"<<endl;
+            return;
+        }
+        if (flag[r][c]) {
+            cout<<"Cell is already flagged.Unflag it first to reveal."<<endl;
+            return;
+        }
+        if (box_revealed[r][c]) {
+            cout<<"Cell is already revealed"<<endl;
+            return;
+        }
+        box_revealed[r][c]=true;
+        moves++;
+        if (mine[r][c]) {
+            lives--;
+            if (lives>0) {
+                cout<<"Hit a mine!!!!Extra life saved you"<<endl;
+            }
+            else {
+                cout<<"Hit a mine!!!!Game over"<<endl;
+                gameover=true;
+            }
+        }
+        else if (check(row,col,mine,box_revealed)) {
+            cout<<"You cleared all cells  and won"<<endl;
+            gameover=true;
+        }
+    }
+    else {
+        cout<<"Uknown command"<<endl;
+    }
 }
 int main() {
     srand(time(0));
