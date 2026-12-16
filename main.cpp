@@ -104,11 +104,11 @@ void printboard(int row,int col,bool** mine,bool** box_revealed,int mines_left,i
     cout<<"Moves: "<<moves<<endl;
     cout<<setw(4)<<"";
     for (int c=0;c<col;c++) {
-        cout<<setw(3)<<c;
+        cout<<setw(3)<<(c+1);
     }
     cout<<endl;
     for (int r=0;r<row;r++) {
-        cout<<setw(3)<<r<<"|";
+        cout<<setw(3)<<(r+1)<<"|";
         for (int c=0;c<col;c++) {
             if (gameover&&mine[r][c]) {
                 cout<<setw(3)<<"*";
@@ -161,12 +161,14 @@ void input_validation(int row, int col,bool** mine,bool** box_revealed,bool** fl
             cout<<"Invlaid input"<<endl;
             return;
         }
-        if (!isvalidcell(r,c,row,col)) {
-            cout<<"The selected cell is out of bounds"<<endl;
+        r--;
+        c--;
+        if (!isvalidcell(r, c, row, col)) {
+            cout << "The selected cell is out of bounds" << endl;
             return;
         }
         if (box_revealed[r][c]) {
-            cout<<"Already flagged cell can not be revealed"<<endl;
+            cout<<"Already revealed cell can not be flagged"<<endl;
             return;
         }
         flag[r][c]=!flag[r][c];
@@ -181,6 +183,9 @@ void input_validation(int row, int col,bool** mine,bool** box_revealed,bool** fl
             cout<<"Invlaid input"<<endl;
             return;
         }
+        r--;
+        c--;
+
         if (!isvalidcell(r,c,row,col)) {
             cout<<"The selected cell is out of bounds"<<endl;
             return;
@@ -217,9 +222,30 @@ void input_validation(int row, int col,bool** mine,bool** box_revealed,bool** fl
 int main() {
     srand(time(0));
     char play='y';
-    while (play=='y') {
+    while (play=='y'||play=='Y') {
         int row=0,col=0,num_mines=0;
         gridfun(row,col,num_mines);
+        bool** mine=nullptr;
+        bool** box_revealed=nullptr;
+        bool** flag=nullptr;
+        makeboard(row,col,mine,box_revealed,flag);
+        plot_mines(row,col,mine,num_mines);
+        int moves=0;
+        int lives=2; //this includes 1 normal life and 1 extra life
+        int mines_left=num_mines;
+        bool gameover=false;
+        bool quit_game=false;
+        while (!gameover && !quit_game) {
+            printboard(row,col,mine,box_revealed,mines_left,moves,gameover,flag, num_mines);
+            input_validation(row,col,mine,box_revealed,flag,lives,moves,gameover,quit_game);
+        }
+        if (!quit_game) {
+            printboard(row,col,mine,box_revealed,mines_left,moves,true,flag,num_mines);
+        }
+        delete_board(row,mine,box_revealed,flag);
+        cout<<"Do you wanna play again?(y/n): "<<endl;
+        cin>>play;
     }
+    cout<<"Thank you!"<<endl;
     return 0;
 }
