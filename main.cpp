@@ -127,9 +127,23 @@ void printboard(int row,int col,bool** mine,bool** box_revealed,int mines_left,i
         cout<<endl;
     }
 }
+void gridfun(int& row,int& col,int& num_mines) {
+    do {
+        cout<<"Rows(2-30),Cols(2-30),mines: ";
+        cin>>row>>col>>num_mines;
+        if (cin.fail()) {
+            cin.clear();
+            cin.ignore();
+            row=col=num_mines=0;
+        }
+    }while (row<2||col<2||num_mines<1||num_mines>899||row>30||col>30);
+}
 int main() {
     srand(time(0));
-    int row,col,num_mines;
-    cout<<"Rows(2-30), cols(2-30), mines: ";
+    char play='y';
+    while (play=='y') {
+        int row=0,col=0,num_mines=0;
+        gridfun(row,col,num_mines);
+    }
     return 0;
 }
